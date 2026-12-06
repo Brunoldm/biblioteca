@@ -31,3 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# H2 e configurações locais
+*.mv.db
+*.trace.db
+/biblioteca-local.properties
