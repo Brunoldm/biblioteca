@@ -1,0 +1,675 @@
+{
+  "info": {
+    "_postman_id": "953213e6-7278-46e7-9d32-aff33f9ee974",
+    "name": "Biblioteca",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "33761189",
+    "description": "Coleção da API da biblioteca. Use Entrar para iniciar a sessão e Sair para trocar de conta. Ajuste as variáveis da coleção e substitua os IDs de exemplo pelos IDs das respostas."
+  },
+  "item": [
+    {
+      "name": "Usuários e sessão",
+      "item": [
+        {
+          "name": "Cadastrar usuário",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "description": "Público. Cria uma conta LEITOR.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Leitor Demo\",\n  \"email\": \"leitor.demo@example.com\",\n  \"senha\": \"Demo1234!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Entrar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "login"
+              ]
+            },
+            "description": "Público. Cria a sessão no Postman.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailLogin}}\",\n  \"senha\": \"{{senhaLogin}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sair",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "logout"
+              ]
+            },
+            "description": "Encerra a sessão atual."
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar meu perfil",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "me"
+              ]
+            },
+            "description": "Em sessão. Mostra os dados e o papel da conta."
+          },
+          "response": []
+        },
+        {
+          "name": "Editar meu perfil",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "me"
+              ]
+            },
+            "description": "Em sessão. Ajuste o nome e o e-mail da conta.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Leitor Demo Atualizado\",\n  \"email\": \"leitor.demo@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar usuários",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "description": "ADMIN. Lista as contas e seus IDs."
+          },
+          "response": []
+        },
+        {
+          "name": "Promover a operador",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{operadorId}}/operador",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{operadorId}}",
+                "operador"
+              ]
+            },
+            "description": "ADMIN. Promove a conta indicada a OPERADOR."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Livros e exemplares",
+      "item": [
+        {
+          "name": "Listar livros",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros"
+              ]
+            },
+            "description": "Público. Lista o catálogo e as quantidades."
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar por título",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros?titulo={{tituloBusca}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros"
+              ],
+              "query": [
+                {
+                  "key": "titulo",
+                  "value": "{{tituloBusca}}"
+                }
+              ]
+            },
+            "description": "Público. Filtra pelo trecho em tituloBusca."
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar livro de exemplo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros/exemplo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros",
+                "exemplo"
+              ]
+            },
+            "description": "Público. Mostra um livro de exemplo da API."
+          },
+          "response": []
+        },
+        {
+          "name": "Cadastrar livro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/livros",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros"
+              ]
+            },
+            "description": "ADMIN. Cadastra uma obra.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"O Cortiço\",\n  \"autor\": \"Aluísio Azevedo\",\n  \"editora\": \"Editora Exemplo\",\n  \"anoPublicacao\": 1890,\n  \"isbn\": \"9780000000002\",\n  \"sinopse\": \"Romance brasileiro.\",\n  \"capaUrl\": \"https://example.com/cortico.jpg\",\n  \"categoria\": \"Literatura\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cadastrar exemplar",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros/{{livroId}}/exemplares",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros",
+                "{{livroId}}",
+                "exemplares"
+              ]
+            },
+            "description": "ADMIN. Adiciona uma cópia à obra."
+          },
+          "response": []
+        },
+        {
+          "name": "Listar exemplares",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/livros/{{livroId}}/exemplares",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "livros",
+                "{{livroId}}",
+                "exemplares"
+              ]
+            },
+            "description": "Público. Mostra o ID e o status de cada cópia."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Empréstimos",
+      "item": [
+        {
+          "name": "Registrar retirada no balcão",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/emprestimos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "emprestimos"
+              ]
+            },
+            "description": "OPERADOR ou ADMIN. Registra a retirada de uma cópia.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": {{usuarioId}},\n  \"exemplarId\": {{exemplarId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar meu histórico",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/me/emprestimos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "me",
+                "emprestimos"
+              ]
+            },
+            "description": "Em sessão. Mostra seus empréstimos, prazos e multas."
+          },
+          "response": []
+        },
+        {
+          "name": "Renovar empréstimo",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/emprestimos/{{emprestimoId}}/renovacao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "emprestimos",
+                "{{emprestimoId}}",
+                "renovacao"
+              ]
+            },
+            "description": "Titular do empréstimo. Prorroga o prazo se permitido."
+          },
+          "response": []
+        },
+        {
+          "name": "Registrar devolução",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/emprestimos/{{emprestimoId}}/devolucao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "emprestimos",
+                "{{emprestimoId}}",
+                "devolucao"
+              ]
+            },
+            "description": "OPERADOR ou ADMIN. Recebe a cópia e atende a fila."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Solicitações",
+      "item": [
+        {
+          "name": "Solicitar retirada online",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/solicitacoes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitacoes"
+              ]
+            },
+            "description": "Em sessão. Separa uma cópia ou entra na fila.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"livroId\": {{livroId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar solicitações pendentes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/solicitacoes/pendentes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitacoes",
+                "pendentes"
+              ]
+            },
+            "description": "OPERADOR ou ADMIN. Mostra a fila e as cópias separadas."
+          },
+          "response": []
+        },
+        {
+          "name": "Confirmar retirada online",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/solicitacoes/{{solicitacaoId}}/retirada",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitacoes",
+                "{{solicitacaoId}}",
+                "retirada"
+              ]
+            },
+            "description": "OPERADOR ou ADMIN. Confirma a retirada da cópia separada."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Notificações",
+      "item": [
+        {
+          "name": "Consultar meus avisos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/me/notificacoes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "me",
+                "notificacoes"
+              ]
+            },
+            "description": "Em sessão. Mostra os avisos da conta."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Relatórios",
+      "item": [
+        {
+          "name": "Livros mais alugados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/relatorios/livros-mais-alugados",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "relatorios",
+                "livros-mais-alugados"
+              ]
+            },
+            "description": "ADMIN. Lista as obras por número de retiradas."
+          },
+          "response": []
+        },
+        {
+          "name": "Usuários ativos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/relatorios/usuarios-ativos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "relatorios",
+                "usuarios-ativos"
+              ]
+            },
+            "description": "ADMIN. Lista quem retirou livros nos últimos 30 dias."
+          },
+          "response": []
+        },
+        {
+          "name": "Inadimplência",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/relatorios/inadimplencia",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "relatorios",
+                "inadimplencia"
+              ]
+            },
+            "description": "ADMIN. Mostra empréstimos em atraso e multas."
+          },
+          "response": []
+        },
+        {
+          "name": "Movimentação do acervo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/relatorios/movimentacao-acervo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "relatorios",
+                "movimentacao-acervo"
+              ]
+            },
+            "description": "ADMIN. Lista retiradas e devoluções."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string",
+      "description": "Endereço da API."
+    },
+    {
+      "key": "emailLogin",
+      "value": "leitor.demo@example.com",
+      "type": "string",
+      "description": "E-mail da conta que vai entrar."
+    },
+    {
+      "key": "senhaLogin",
+      "value": "Demo1234!",
+      "type": "string",
+      "description": "Senha da conta que vai entrar."
+    },
+    {
+      "key": "tituloBusca",
+      "value": "Corti",
+      "type": "string",
+      "description": "Trecho do título para buscar."
+    },
+    {
+      "key": "usuarioId",
+      "value": "0",
+      "type": "string",
+      "description": "ID do leitor que vai retirar o exemplar."
+    },
+    {
+      "key": "operadorId",
+      "value": "0",
+      "type": "string",
+      "description": "ID da conta que vai virar operadora."
+    },
+    {
+      "key": "livroId",
+      "value": "0",
+      "type": "string",
+      "description": "ID da obra."
+    },
+    {
+      "key": "exemplarId",
+      "value": "0",
+      "type": "string",
+      "description": "ID da cópia física."
+    },
+    {
+      "key": "emprestimoId",
+      "value": "0",
+      "type": "string",
+      "description": "ID do empréstimo a renovar ou devolver."
+    },
+    {
+      "key": "solicitacaoId",
+      "value": "0",
+      "type": "string",
+      "description": "ID da solicitação a confirmar."
+    }
+  ]
+}

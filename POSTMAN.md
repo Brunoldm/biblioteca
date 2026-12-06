@@ -1,6 +1,6 @@
 # Roteiro de apresentação no Postman
 
-Crie a variável `baseUrl` com `http://localhost:8080`. Ative o gerenciamento de cookies do Postman e use o mesmo host em todas as requisições. Para corpos JSON, use **Body → raw → JSON**. Linhas com “Vazio” dispensam corpo.
+Importe [Biblioteca](biblioteca-postman.postman_collection.json) em **Import → Files**. A coleção já usa `http://localhost:8080` e inclui os exemplos de JSON. Mantenha o gerenciamento de cookies do Postman ativo. Preencha `emailLogin` e `senhaLogin` para entrar. Nas etapas abaixo, use os IDs salvos no cenário para preencher os campos e as variáveis da coleção. Por exemplo, na retirada presencial, coloque o valor de `leitorAId` em `usuarioId`. Para renovar ou devolver, coloque o valor de `emprestimoAId` em `emprestimoId`. Para confirmar a retirada, coloque `reservaBId` em `solicitacaoId`. Linhas com “Vazio” dispensam corpo.
 
 ## Contas e troca de sessão
 
