@@ -33,6 +33,16 @@ Com Maven, a partir da pasta do projeto, execute `mvn spring-boot:run`. Execute 
 
 ## Guia de estudo para a apresentação
 
+A classe de entrada `BibliotecaApplication` fica no pacote raiz `br.edu.ifsp.biblioteca`. Os demais arquivos estão organizados por funcionalidade.
+
+| Pacote | O que encontrar |
+| --- | --- |
+| `usuario` | Cadastro, login, sessão, perfil e papéis. |
+| `catalogo` | Livros, exemplares e disponibilidade. |
+| `circulacao` | Empréstimos, reservas, renovações e devoluções. |
+| `notificacao` | Geração, consulta e agendamento de avisos. |
+| `relatorio` | Relatórios de circulação para ADMIN. |
+
 1. Leia `UsuarioController` e `UsuarioService`. Siga o login até a gravação de `usuarioId` na sessão e depois até a verificação de papel.
 2. Leia `Livro`, `Exemplar`, `Emprestimo` e `Reserva`. **Abstração e associação** aparecem nos conceitos do domínio. `Livro` descreve a obra, cada `Exemplar` representa uma cópia física e aponta para o livro, e `Emprestimo` associa uma cópia a um usuário. O empréstimo registra a retirada, o prazo e a devolução.
 3. Leia `Exemplar.alugar()`, `Exemplar.devolver()` e `Emprestimo.renovar()`. **Encapsulamento** aparece nos atributos privados e nas mudanças de estado feitas por métodos que verificam as condições da operação.
